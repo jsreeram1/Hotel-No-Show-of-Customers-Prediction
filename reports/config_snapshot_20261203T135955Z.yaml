@@ -1,0 +1,109 @@
+paths:
+  raw_data: data/hotel_bookings.csv
+  processed_data: data/processed_hotel_bookings.csv
+  model_output: models/best_noshow_model.joblib
+  preprocessor_output: models/fitted_preprocessor.joblib
+  metrics_output: models/evaluation_metrics.json
+  reports_dir: reports
+  logs_dir: logs
+logging:
+  level: INFO
+  log_to_file: true
+data:
+  target_col: no_show
+  id_col: booking_id
+  usd_to_sgd_rate: 1.35
+  drop_cols:
+  - booking_id
+  - booking_month
+  - arrival_month
+  - checkout_month
+  - price
+  numeric_cols:
+  - arrival_day
+  - checkout_day
+  - num_adults
+  - num_children
+  categorical_cols:
+  - branch
+  - country
+  - first_time
+  - room
+  - platform
+  - price_currency
+  word_number_map:
+    zero: 0
+    one: 1
+    two: 2
+    three: 3
+    four: 4
+    five: 5
+    six: 6
+  month_map:
+    january: 1
+    february: 2
+    march: 3
+    april: 4
+    may: 5
+    june: 6
+    july: 7
+    august: 8
+    september: 9
+    october: 10
+    november: 11
+    december: 12
+training:
+  test_size: 0.2
+  random_state: 42
+  cv_folds: 5
+  primary_metric: roc_auc
+  classification_threshold: 0.5
+models:
+  DummyBaseline:
+    enabled: true
+    params:
+      classifier__strategy:
+      - most_frequent
+  LogisticRegression:
+    enabled: true
+    params:
+      classifier__C:
+      - 0.1
+      - 1.0
+      - 10.0
+  RandomForest:
+    enabled: true
+    params:
+      classifier__n_estimators:
+      - 100
+      - 200
+      classifier__max_depth:
+      - 8
+      - 16
+      classifier__min_samples_split:
+      - 2
+      - 5
+  GradientBoosting:
+    enabled: true
+    params:
+      classifier__n_estimators:
+      - 100
+      - 200
+      classifier__learning_rate:
+      - 0.05
+      - 0.1
+      classifier__max_depth:
+      - 3
+      - 5
+  HistGradientBoosting:
+    enabled: true
+    params:
+      classifier__max_iter:
+      - 100
+      - 200
+      classifier__learning_rate:
+      - 0.05
+      - 0.1
+      classifier__max_depth:
+      - 6
+      - 12

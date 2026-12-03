@@ -1,0 +1,6 @@
+timestamp_utc,model,is_selected,cv_roc_auc,test_roc_auc,test_pr_auc,test_f1_noshow,test_recall_noshow
+20261203T135955Z,DummyBaseline,False,0.5,0.5,0.3704,0.0,0.0
+20261203T135955Z,LogisticRegression,False,0.74,0.7473,0.6199,0.6182,0.6523
+20261203T135955Z,RandomForest,False,0.7822,0.7878,0.703,0.6378,0.6179
+20261203T135955Z,GradientBoosting,False,0.7812,0.7871,0.6977,0.6127,0.5419
+20261203T135955Z,HistGradientBoosting,True,0.7891,0.796,0.7162,0.6495,0.6533
