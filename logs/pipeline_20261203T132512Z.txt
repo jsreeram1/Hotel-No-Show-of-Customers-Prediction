@@ -1,0 +1,18 @@
+2026-12-03 18:55:12 | INFO     | __main__ | Environment | Python=3.11.18 | pandas=2.2.2 | numpy=1.26.4 | scikit-learn=1.5.1 | seed=42
+2026-12-03 18:55:12 | INFO     | src.data_preparation | Loaded 'hotel_bookings.csv' | shape=(119391, 15) | total_missing_cells=46507
+2026-12-03 18:55:12 | INFO     | src.data_preparation | Deduplicated bookings (booking_id): 119391 -> 119391 rows
+2026-12-03 18:55:14 | INFO     | src.data_preparation | Cleaned target 'no_show' distribution: {0: 75166, 1: 44224} (total=119390)
+2026-12-03 18:55:16 | INFO     | __main__ | Starting model training on 119390 bookings (17 features)
+2026-12-03 18:55:16 | INFO     | src.model_training | Target class imbalance ratio (majority:minority) = 1.70 : 1
+2026-12-03 18:55:16 | INFO     | src.model_training | Leakage Prevention: Preprocessing fit strictly inside 5-fold Stratified CV on 95512 rows (holdout=23878 rows).
+2026-12-03 18:55:16 | INFO     | src.model_training | Tuning classifier: DummyBaseline
+2026-12-03 18:55:27 | INFO     | src.model_training | Tuning classifier: LogisticRegression
+2026-12-03 18:55:38 | INFO     | src.model_training | Tuning classifier: RandomForest
+2026-12-03 19:02:32 | INFO     | src.model_training | Tuning classifier: GradientBoosting
+2026-12-03 19:27:37 | INFO     | src.model_training | Tuning classifier: HistGradientBoosting
+2026-12-03 19:29:57 | INFO     | __main__ | Selected Best Model: HistGradientBoosting (Test ROC-AUC: 0.7960)
+2026-12-03 19:29:57 | INFO     | __main__ | Model DummyBaseline          | CV AUC: 0.5000 | Test AUC: 0.5000 | PR AUC: 0.3704 | F1: 0.0000 | No-Show Recall: 0.0000
+2026-12-03 19:29:57 | INFO     | __main__ | Model LogisticRegression     | CV AUC: 0.7400 | Test AUC: 0.7473 | PR AUC: 0.6199 | F1: 0.6182 | No-Show Recall: 0.6523
+2026-12-03 19:29:57 | INFO     | __main__ | Model RandomForest           | CV AUC: 0.7822 | Test AUC: 0.7878 | PR AUC: 0.7030 | F1: 0.6378 | No-Show Recall: 0.6179
+2026-12-03 19:29:57 | INFO     | __main__ | Model GradientBoosting       | CV AUC: 0.7812 | Test AUC: 0.7871 | PR AUC: 0.6977 | F1: 0.6127 | No-Show Recall: 0.5419
+2026-12-03 19:29:57 | INFO     | __main__ | Model HistGradientBoosting   | CV AUC: 0.7891 | Test AUC: 0.7960 | PR AUC: 0.7162 | F1: 0.6495 | No-Show Recall: 0.6533
